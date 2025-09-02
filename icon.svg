@@ -1,0 +1,33 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle with gradient -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#007AFF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0056CC;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:0.8" />
+      <stop offset="50%" style="stop-color:#FFFFFF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFFFFF;stop-opacity:0.8" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <circle cx="64" cy="64" r="64" fill="url(#bgGradient)"/>
+  
+  <!-- Speaker icon base -->
+  <rect x="20" y="45" width="16" height="38" rx="2" fill="white"/>
+  <polygon points="36,55 36,73 50,85 50,43" fill="white"/>
+  
+  <!-- Sound waves -->
+  <path d="M58 45 C58 45, 65 52, 65 64 C65 76, 58 83, 58 83" stroke="url(#waveGradient)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M70 35 C70 35, 82 46, 82 64 C82 82, 70 93, 70 93" stroke="url(#waveGradient)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M85 25 C85 25, 102 38, 102 64 C102 90, 85 103, 85 103" stroke="url(#waveGradient)" stroke-width="3" fill="none" stroke-linecap="round"/>
+  
+  <!-- Volume control dots -->
+  <circle cx="45" cy="50" r="2" fill="white" opacity="0.9"/>
+  <circle cx="50" cy="55" r="2" fill="white" opacity="0.9"/>
+  <circle cx="55" cy="64" r="2.5" fill="white"/>
+  <circle cx="50" cy="73" r="2" fill="white" opacity="0.9"/>
+  <circle cx="45" cy="78" r="2" fill="white" opacity="0.9"/>
+</svg> 

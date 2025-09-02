@@ -1,0 +1,14 @@
+{
+  "name": "volumevibe",
+  "version": "1.0.1",
+  "description": "Per-tab audio enhancement Chrome extension",
+  "scripts": {
+    "build": "node build.js",
+    "clean": "node -e \"try{const fs=require('fs');fs.rmSync('VolumeVibe-build',{recursive:true,force:true});fs.rmSync('VolumeVibe-build.zip',{force:true});}catch(e){}\"",
+    "pack": "powershell -NoProfile -Command \"Compress-Archive -Path 'VolumeVibe-build/*' -DestinationPath 'VolumeVibe-build.zip' -Force\"",
+    "rebuild": "npm run clean && npm run build && npm run pack"
+  },
+  "keywords": ["chrome-extension", "audio", "volume"],
+  "author": "VolumeVibe Team",
+  "license": "MIT"
+}

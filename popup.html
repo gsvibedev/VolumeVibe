@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VolumeVibe</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header with Help and Settings buttons -->
+    <div class="header">
+      <div class="header-top">
+        <div class="app-title-container">
+          <img src="assets/Logo.png" alt="VolumeVibe Logo" class="app-logo">
+          <h1 class="app-title">VolumeVibe</h1>
+        </div>
+        <div class="header-actions">
+          <button class="theme-toggle-button" id="theme-toggle" data-action="toggle-theme" title="Toggle theme" aria-label="Toggle light/dark mode" aria-pressed="false">
+            <span class="icon" aria-hidden="true">🌙</span>
+          </button>
+          <button class="help-button" data-action="toggle-help" title="Help" aria-label="Show help">?</button>
+          <button class="settings-button" data-action="toggle-settings" title="Settings" aria-label="Show settings">⚙</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Help Panel (Initially Hidden) -->
+    <div id="help-panel" class="help-panel hidden" role="region" aria-labelledby="help-heading" aria-hidden="true">
+      <div class="panel-header">
+        <h3 id="help-heading">How to Use VolumeVibe</h3>
+        <button class="back-button" data-action="close-help" title="Back to main" aria-label="Back to main">
+          <span class="back-icon">←</span>
+          <span class="back-text">Back</span>
+        </button>
+      </div>
+      
+      <!-- Privacy Reassurance Message -->
+      <div class="privacy-reassurance">
+        <span class="privacy-icon">🔒</span>
+        <strong>100% Private:</strong> We don't collect, track, or store any of your data. All processing happens locally on your device.
+      </div>
+      
+      <ol>
+        <li><strong>Current Tab:</strong> Adjust audio for the tab you're currently viewing</li>
+        <li><strong>Volume Control:</strong> Boost audio up to 600% with the volume slider</li>
+        <li><strong>Stereo Width:</strong> Control left/right audio balance for better sound</li>
+        <li><strong>Volume Normalizer:</strong> Prevents sudden volume spikes and balances audio levels</li>
+        <li><strong>Help Icons:</strong> Click the <strong>?</strong> icons next to controls for detailed explanations</li>
+        <li><strong>Reset Button:</strong> Returns all controls to default settings (100% volume, center stereo, normalizer off)</li>
+        <li><strong>Auto-Save:</strong> Settings save automatically until you close the tab</li>
+        <li><strong>Save Presets:</strong> Save permanent settings for each website</li>
+      </ol>
+      
+      <div class="help-shortcuts">
+        <strong>Keyboard Shortcuts:</strong>
+        <ul>
+          <li><code>Ctrl+Shift+↑</code> - Increase volume</li>
+          <li><code>Ctrl+Shift+↓</code> - Decrease volume</li>
+          <li><code>H</code> - Toggle help panel</li>
+          <li><code>S</code> - Toggle settings panel</li>
+          <li><code>N</code> - Quick normalizer toggle</li>
+          <li><code>Esc</code> - Close panels</li>
+        </ul>
+      </div>
+      
+      <div class="help-tips">
+        <div class="tips-header">
+          <span class="tips-icon">💡</span>
+          <span class="tips-title">Pro Tips</span>
+        </div>
+        
+        <div class="tips-grid">
+          <!-- Volume Control Tips -->
+          <div class="tip-card">
+            <div class="tip-card-header">
+              <span class="tip-icon">🔊</span>
+              <span class="tip-title">Volume Control</span>
+            </div>
+            <div class="tip-content">
+              <div class="tip-item">
+                <span class="tip-key">200%+</span>
+                <span class="tip-desc">Shows caution warning</span>
+              </div>
+              <div class="tip-item">
+                <span class="tip-key">Reset Button</span>
+                <span class="tip-desc">Returns to normal audio</span>
+              </div>
+              <div class="tip-item">
+                <span class="tip-key">Press N</span>
+                <span class="tip-desc">Quick normalizer toggle</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Normalizer Tips -->
+          <div class="tip-card">
+            <div class="tip-card-header">
+              <span class="tip-icon">⚖️</span>
+              <span class="tip-title">Normalizer</span>
+            </div>
+            <div class="tip-content">
+              <div class="tip-item">
+                <span class="tip-key">Strong</span>
+                <span class="tip-desc">For volume variations</span>
+              </div>
+              <div class="tip-item">
+                <span class="tip-key">Maximum</span>
+                <span class="tip-desc">For very loud ads</span>
+              </div>
+              <div class="tip-item">
+                <span class="tip-key">LEFT ← → RIGHT</span>
+                <span class="tip-desc">Off ← → Maximum</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Interface Tips -->
+          <div class="tip-card">
+            <div class="tip-card-header">
+              <span class="tip-icon">🎛️</span>
+              <span class="tip-title">Interface</span>
+            </div>
+            <div class="tip-content">
+              <div class="tip-item">
+                <span class="tip-key">? Icons</span>
+                <span class="tip-desc">Control-specific help</span>
+              </div>
+              <div class="tip-item">
+                <span class="tip-key">Presets</span>
+                <span class="tip-desc">Sync across devices</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Panel (Initially Hidden) -->
+    <div id="settings-panel" class="settings-panel hidden" role="region" aria-labelledby="settings-heading" aria-hidden="true">
+      <div class="panel-header">
+        <h3 id="settings-heading">Settings</h3>
+        <button class="back-button" data-action="close-settings" title="Back to main" aria-label="Back to main">
+          <span class="back-icon">←</span>
+          <span class="back-text">Back</span>
+        </button>
+      </div>
+      
+      <!-- Privacy Reassurance in Settings -->
+      <div class="privacy-reassurance">
+        <span class="privacy-icon">🛡️</span>
+        <strong>Zero Tracking:</strong> Your privacy is our priority. No data leaves your device.
+      </div>
+      
+      <div class="setting-item">
+        <label>
+          <input type="checkbox" id="auto-enhance"> 
+          <span class="setting-label">Auto-enhance all audible tabs</span>
+          <span class="setting-description">Automatically start processing when tabs begin playing audio</span>
+        </label>
+      </div>
+      
+      <div class="setting-item">
+        <label>
+          <input type="checkbox" id="keyboard-shortcuts"> 
+          <span class="setting-label">Enable keyboard shortcuts</span>
+          <span class="setting-description">Use Ctrl+Shift+↑/↓ to control volume globally</span>
+        </label>
+      </div>
+      
+      <div class="setting-item">
+        <label>
+          <input type="checkbox" id="volume-warnings"> 
+          <span class="setting-label">Show volume warnings</span>
+          <span class="setting-description">Display caution messages for high volume levels</span>
+        </label>
+      </div>
+      
+      <div class="setting-item setting-item-action">
+        <div class="setting-action-header">
+          <span class="setting-label">Preset Management</span>
+          <span class="setting-description">Remove all saved website presets</span>
+        </div>
+        <button class="clear-presets-btn" data-action="clear-presets">Clear All Presets</button>
+      </div>
+      
+      <!-- Extension Info Section -->
+      <div class="extension-info">
+        <div class="info-row">
+          <span class="info-label">Version:</span>
+          <span class="info-value">v1.0.0</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Shortcuts:</span>
+          <span class="info-value">Ctrl+Shift+↑/↓</span>
+        </div>
+        <div class="info-row">
+          <a href="privacy.html" target="_blank" class="info-link">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Main Content Wrapper -->
+    <div class="main-content">
+      <!-- Tabs Navigation -->
+      <div class="tabs-nav" role="tablist" aria-label="Audio control views">
+        <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="current-tab-panel" id="tab-current" tabindex="0">Current Tab</button>
+        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="other-tabs-panel" id="tab-other" tabindex="-1">Other Playing Tabs</button>
+      </div>
+
+      <!-- Tab Panels -->
+      <div id="current-tab-panel" class="tab-panel active" role="tabpanel" aria-labelledby="tab-current" aria-hidden="false">
+        <div id="tab-list" class="tab-list">
+          <div class="loading-message">
+            <span class="loading-spinner"></span>
+            Loading tabs...
+          </div>
+        </div>
+      </div>
+
+      <div id="other-tabs-panel" class="tab-panel" role="tabpanel" aria-labelledby="tab-other" aria-hidden="true" hidden>
+        <div id="other-tab-list" class="tab-list">
+          <div class="empty-state">
+            <div class="empty-icon">🔇</div>
+            <div class="empty-title">No other playing tabs</div>
+            <div class="empty-description">Only the current tab is active.</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Enhanced Support Footer -->
+      <div class="footer">
+        <!-- Privacy Message in Main UI -->
+        <div class="privacy-footer">
+          <span class="privacy-icon">🔒</span>
+          <span class="privacy-text"><strong>100% Private:</strong> We don't collect, track, or store any of your data. All processing happens locally on your device.</span>
+        </div>
+        
+        <div class="support-section">
+          <div class="support-message">
+            <span class="heart-icon">💖</span>
+            <span class="support-text">Enjoying VolumeVibe? Please give us a rating, it would help me out a lot! ⭐</span>
+          </div>
+          <div class="support-buttons">
+            <button class="support-btn coffee-btn" data-action="donate">
+              <span class="btn-icon">💝</span>
+              <span class="btn-text">Donate</span>
+            </button>
+            <button class="support-btn rate-btn" data-action="rate">
+              <span class="btn-icon">⭐</span>
+              <span class="btn-text">Rate</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

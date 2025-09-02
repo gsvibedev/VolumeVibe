@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VolumeVibe - Privacy Policy</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      color: #333;
+    }
+    
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #1a1a1a;
+        color: #e0e0e0;
+      }
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #007AFF;
+    }
+    
+    .logo {
+      font-size: 28px;
+      font-weight: 600;
+      color: #007AFF;
+      margin-bottom: 8px;
+    }
+    
+    .subtitle {
+      color: #666;
+      font-size: 16px;
+    }
+    
+    @media (prefers-color-scheme: dark) {
+      .subtitle { color: #999; }
+    }
+    
+    h2 {
+      color: #007AFF;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+    
+    .highlight-box {
+      background: #f0f8ff;
+      border: 1px solid #007AFF;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    
+    @media (prefers-color-scheme: dark) {
+      .highlight-box {
+        background: #0d1a26;
+        border-color: #0A84FF;
+      }
+    }
+    
+    .check-item {
+      display: flex;
+      align-items: center;
+      margin: 10px 0;
+    }
+    
+    .check-item::before {
+      content: "✓";
+      color: #34C759;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+    
+    .version {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #ddd;
+      color: #666;
+      font-size: 14px;
+    }
+    
+    @media (prefers-color-scheme: dark) {
+      .version { 
+        border-color: #444;
+        color: #999; 
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">VolumeVibe</div>
+    <div class="subtitle">Privacy Policy</div>
+  </div>
+  
+  <div class="highlight-box">
+    <h2>🔒 Privacy Summary</h2>
+    <p><strong>VolumeVibe processes all audio locally on your computer and never collects, stores, or transmits any personal data or browsing activity.</strong></p>
+    
+    <div class="check-item">No audio data is recorded or saved</div>
+    <div class="check-item">No browsing history is collected</div>
+    <div class="check-item">No personal information is transmitted</div>
+    <div class="check-item">Only site-specific audio settings are stored locally</div>
+  </div>
+  
+  <h2>How VolumeVibe Works</h2>
+  <p>VolumeVibe is a browser extension that enhances audio playback in your tabs using advanced Web Audio API processing. Here's exactly what the extension does:</p>
+  
+  <ul>
+    <li><strong>Audio Processing:</strong> The extension captures audio from tabs you're actively listening to and processes it in real-time to improve volume and stereo characteristics.</li>
+    <li><strong>Local Processing:</strong> All audio processing happens entirely within your browser using the Web Audio API. No audio data ever leaves your device.</li>
+    <li><strong>Site Presets:</strong> When you save audio settings for a website, only the hostname (like "youtube.com") and your audio preferences are stored locally in your browser.</li>
+  </ul>
+  
+  <h2>Data Storage</h2>
+  <p><strong>IMPORTANT:</strong> VolumeVibe does NOT store, collect, transmit, receive, or see any of your data. All data remains exclusively in YOUR browser.</p>
+  
+  <div class="highlight-box">
+    <h3>🛡️ Zero Data Collection by VolumeVibe</h3>
+    <p>We, as VolumeVibe developers, <strong>never have access to your data</strong>. All information stays completely private in your own browser.</p>
+  </div>
+  
+  <h3>What Your Browser Stores Locally</h3>
+  <ul>
+    <li><strong>What:</strong> Only your audio preferences for specific websites (volume, stereo, normalizer settings)</li>
+    <li><strong>Where:</strong> Stored locally in YOUR browser's sync storage - never transmitted to VolumeVibe servers</li>
+    <li><strong>Example:</strong> "youtube.com: volume 150%, stereo center" - stored only on your device</li>
+    <li><strong>Access:</strong> Only YOU and your browser have access to this data - VolumeVibe developers cannot see it</li>
+    <li><strong>Control:</strong> You can clear this data anytime through the extension's settings</li>
+  </ul>
+  
+  <h2>Data We Never Access</h2>
+  <p>VolumeVibe is designed with privacy as a core principle:</p>
+  
+  <ul>
+    <li><strong>Audio Content:</strong> We never record, save, or analyze the actual audio content you're listening to</li>
+    <li><strong>Browsing History:</strong> We only access the hostname of tabs that are currently playing audio</li>
+    <li><strong>Personal Information:</strong> No names, emails, accounts, or personal data is accessed or stored</li>
+    <li><strong>Tab Content:</strong> We never inject scripts or read the content of web pages</li>
+  </ul>
+  
+  <h2>Permissions Explained</h2>
+  <p>VolumeVibe requests only the minimum permissions necessary to function:</p>
+  
+  <ul>
+    <li><strong>"tabs":</strong> Required to identify which tabs are playing audio and capture their audio streams</li>
+    <li><strong>"offscreen":</strong> Required to run persistent audio processing that doesn't stop when the popup closes</li>
+    <li><strong>"storage":</strong> Required to save your site-specific audio preferences locally</li>
+    <li><strong>"tabCapture":</strong> Required to access and process audio from browser tabs</li>
+    <li><strong>"activeTab":</strong> Required to access the currently active tab when the extension is clicked</li>
+    <li><strong>"favicon":</strong> Required to display website icons next to tab titles in the extension popup</li>
+  </ul>
+  
+  <h2>Data Synchronization</h2>
+  <p>If you have Chrome sync enabled, your site-specific audio preferences will sync across your devices using Google's encrypted sync service. This is handled entirely by Chrome and follows Google's privacy policies. You can disable this by turning off Chrome sync in your browser settings.</p>
+  
+  <h2>Third-Party Services</h2>
+  <p>VolumeVibe does not use any third-party analytics, tracking, or advertising services. The extension is completely self-contained and doesn't communicate with any external servers.</p>
+  
+  <h2>Security</h2>
+  <p>Your security is paramount:</p>
+  
+  <ul>
+    <li><strong>No Script Injection:</strong> VolumeVibe never injects code into websites, eliminating a major security risk</li>
+    <li><strong>Minimal Attack Surface:</strong> The extension uses only standard browser APIs and has no external dependencies</li>
+  </ul>
+  
+  <h2>Changes to This Policy</h2>
+  <p>If we make changes to this privacy policy, we will update the version number and date below. Continued use of VolumeVibe after changes constitutes acceptance of the updated policy.</p>
+  
+  <h2>Contact</h2>
+  <p>If you have questions about this privacy policy or VolumeVibe's data handling, please contact us through the Chrome Web Store.</p>
+  
+  <div class="version">
+    <strong>Privacy Policy Version 1.1</strong><br>
+    Last Updated: August 7, 2025<br>
+    Effective Date: August 7, 2025
+  </div>
+</body>
+</html> 
